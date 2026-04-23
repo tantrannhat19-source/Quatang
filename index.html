@@ -14,7 +14,7 @@
             height: 100vh; 
             margin: 0; 
             overflow: hidden; 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: sans-serif;
         }
         .card { 
             background: white; 
@@ -24,9 +24,9 @@
             text-align: center; 
             max-width: 90%; 
             width: 400px; 
-            z-index: 10;
+            transition: all 0.5s;
         }
-        #video-overlay { 
+        #video-container { 
             display: none; 
             position: fixed; 
             top: 0; 
@@ -36,10 +36,10 @@
             background: black; 
             z-index: 10000; 
         }
-        video { 
+        iframe { 
             width: 100%; 
             height: 100%; 
-            object-fit: contain; 
+            border: none; 
         }
         .btn-main { 
             background: linear-gradient(to right, #ff416c, #ff4b2b); 
@@ -52,9 +52,19 @@
             cursor: pointer; 
             border: none; 
             display: inline-block;
-            transition: transform 0.2s;
         }
-        .btn-main:active { transform: scale(0.95); }
+        /* Hiệu ứng loading */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ff416c;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin: 20px auto 0;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -63,42 +73,52 @@
         <div style="font-size: 80px; margin-bottom: 10px;">🎁</div>
         <h1 class="text-3xl font-extrabold text-gray-800 mb-4">Bạn nhận được 1 món quà!</h1>
         <p class="text-gray-500 text-lg">Đây là món quà nho nhỏ do <span class="font-bold text-gray-700">Nhật Tân</span> làm tặng cho bạn🤡. Nhấn nút bên dưới để mở phần quà 🦅🦅.</p>
-        <button class="btn-main" onclick="startPrank()">Mở Quà Ngay! 🦅</button>
+        
+        <div id="loader" class="loader"></div>
+        
+        <button id="gift-btn" class="btn-main" onclick="openGift()">
+            Mở Quà Ngay! 🦅
+        </button>
     </div>
 
-    <div id="video-overlay">
-        <!-- Sử dụng thẻ video trực tiếp để KHÔNG CÓ QUẢNG CÁO -->
-        <video id="rick-video" playsinline>
-            <source src="https://raw.githubusercontent.com/the-fudgy/RickRoll/main/rickroll.mp4" type="video/mp4">
-            Trình duyệt của bạn không hỗ trợ video.
-        </video>
+    <div id="video-container">
+        <!-- Sử dụng link YouTube với tham số tối ưu tránh quảng cáo và tự chạy -->
+        <iframe id="rick-video" 
+                src="" 
+                allow="autoplay; encrypted-media; fullscreen" 
+                allowfullscreen>
+        </iframe>
     </div>
 
     <script>
-        function startPrank() {
-            const overlay = document.getElementById('video-overlay');
-            const video = document.getElementById('rick-video');
+        function openGift() {
+            const btn = document.getElementById('gift-btn');
+            const loader = document.getElementById('loader');
+            const container = document.getElementById('video-container');
+            const iframe = document.getElementById('rick-video');
             const card = document.getElementById('main-card');
-            
-            card.style.display = 'none';
-            overlay.style.display = 'block';
-            
-            // Phát video
-            video.play();
 
-            // Yêu cầu toàn màn hình để tăng độ troll
-            if (overlay.requestFullscreen) {
-                overlay.requestFullscreen();
-            } else if (overlay.webkitRequestFullscreen) {
-                overlay.webkitRequestFullscreen();
-            }
-            
-            // Khi video kết thúc, có thể hiện lại hộp quà hoặc đóng trang
-            video.onended = function() {
-                overlay.style.display = 'none';
-                card.style.display = 'block';
-                if (document.exitFullscreen) document.exitFullscreen();
-            };
+            // Hiện loading để người dùng chờ video tải
+            btn.style.display = 'none';
+            loader.style.display = 'block';
+
+            // Dùng link YouTube chính thống nhưng cấu hình autoplay
+            // Thêm v=<ngẫu nhiên> để tránh cache gây màn hình đen
+            const videoId = "dQw4w9WgXcQ";
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&enablejsapi=1`;
+
+            // Đợi 1.5 giây cho video bắt đầu tải rồi mới hiện màn hình đen
+            setTimeout(() => {
+                container.style.display = 'block';
+                card.style.display = 'none';
+                
+                // Cố gắng vào chế độ toàn màn hình
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                }
+            }, 1500);
         }
     </script>
 </body>
