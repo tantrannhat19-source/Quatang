@@ -3,115 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quà Tặng Bí Mật Cho Bạn 🎁</title>
+    <title>Quà Tặng Từ Nhật Tân 🎁</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body {
-            background-color: #f3f4f6;
+        body { 
+            background-color: #f8fafc; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden; 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
         }
-        .card {
-            background: white;
-            padding: 2rem;
-            border-radius: 1rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 90%;
-            width: 400px;
+        .card { 
+            background: white; 
+            padding: 2.5rem 2rem; 
+            border-radius: 2rem; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); 
+            text-align: center; 
+            max-width: 90%; 
+            width: 400px; 
             z-index: 10;
         }
-        #video-container {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: black;
-            z-index: 100;
+        #video-overlay { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: black; 
+            z-index: 10000; 
         }
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+        video { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
         }
-        .btn-surprise {
-            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 9999px;
-            font-weight: bold;
-            font-size: 1.2rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-            border: none;
-            cursor: pointer;
-            margin-top: 1.5rem;
+        .btn-main { 
+            background: linear-gradient(to right, #ff416c, #ff4b2b); 
+            color: white; 
+            padding: 1rem 2.5rem; 
+            border-radius: 9999px; 
+            font-weight: 700; 
+            font-size: 1.25rem; 
+            margin-top: 2rem; 
+            cursor: pointer; 
+            border: none; 
+            display: inline-block;
+            transition: transform 0.2s;
         }
-        .btn-surprise:active {
-            transform: scale(0.95);
-        }
-        .confetti {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: #f00;
-            opacity: 0;
-        }
+        .btn-main:active { transform: scale(0.95); }
     </style>
 </head>
 <body>
 
     <div class="card" id="main-card">
-        <div class="text-6xl mb-4">🎁</div>
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">Bạn nhận được 1 món quà!</h1>
-        <p class="text-gray-600">Đây là món quà nho nhỏ do Nhật Tân làm tặng cho bạn🤡.Nhấn nút bên dưới để mở phần quà 🦅🦅 .</p>
-        <button class="btn-surprise" onclick="startRickRoll()">Mở Quà Ngay!🦅</button>
+        <div style="font-size: 80px; margin-bottom: 10px;">🎁</div>
+        <h1 class="text-3xl font-extrabold text-gray-800 mb-4">Bạn nhận được 1 món quà!</h1>
+        <p class="text-gray-500 text-lg">Đây là món quà nho nhỏ do <span class="font-bold text-gray-700">Nhật Tân</span> làm tặng cho bạn🤡. Nhấn nút bên dưới để mở phần quà 🦅🦅.</p>
+        <button class="btn-main" onclick="startPrank()">Mở Quà Ngay! 🦅</button>
     </div>
 
-    <!-- Container video Rick Roll ẩn -->
-    <div id="video-container">
-        <!-- Sử dụng autoplay=1 và mute=0 (lưu ý: trình duyệt thường chặn auto audio nếu không có tương tác người dùng, đó là lý do cần nút bấm) -->
-        <iframe id="rick-video" 
-                src="" 
-                allow="autoplay; encrypted-media" 
-                allowfullscreen>
-        </iframe>
+    <div id="video-overlay">
+        <!-- Sử dụng thẻ video trực tiếp để KHÔNG CÓ QUẢNG CÁO -->
+        <video id="rick-video" playsinline>
+            <source src="https://raw.githubusercontent.com/the-fudgy/RickRoll/main/rickroll.mp4" type="video/mp4">
+            Trình duyệt của bạn không hỗ trợ video.
+        </video>
     </div>
 
     <script>
-        function startRickRoll() {
-            const container = document.getElementById('video-container');
-            const iframe = document.getElementById('rick-video');
+        function startPrank() {
+            const overlay = document.getElementById('video-overlay');
+            const video = document.getElementById('rick-video');
             const card = document.getElementById('main-card');
             
-            // Link Rick Roll huyền thoại (YouTube)
-            // Thêm tham số autoplay và controls=0 để tăng tính bất ngờ
-            const videoId = "dQw4w9WgXcQ";
-            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&controls=0&showinfo=0&rel=0`;
-
-            // Hiển thị full màn hình
-            container.style.display = 'block';
             card.style.display = 'none';
+            overlay.style.display = 'block';
+            
+            // Phát video
+            video.play();
 
-            // Cố gắng kích hoạt chế độ toàn màn hình nếu có thể
-            if (container.requestFullscreen) {
-                container.requestFullscreen();
-            } else if (container.webkitRequestFullscreen) {
-                container.webkitRequestFullscreen();
+            // Yêu cầu toàn màn hình để tăng độ troll
+            if (overlay.requestFullscreen) {
+                overlay.requestFullscreen();
+            } else if (overlay.webkitRequestFullscreen) {
+                overlay.webkitRequestFullscreen();
             }
+            
+            // Khi video kết thúc, có thể hiện lại hộp quà hoặc đóng trang
+            video.onended = function() {
+                overlay.style.display = 'none';
+                card.style.display = 'block';
+                if (document.exitFullscreen) document.exitFullscreen();
+            };
         }
-
-        // Chặn quay lại trang trước để troll lâu hơn (tùy chọn)
-        window.history.pushState(null, null, window.location.href);
-        window.onpopstate = function () {
-            window.history.go(1);
-        };
     </script>
 </body>
-  </html>
+</html>
